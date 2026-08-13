@@ -20,14 +20,16 @@ export async function connectDB() {
     return cached.conn;
   }
 
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(MONGODB_URI);
+  }
+
   try {
-  cached.conn = await cached.promise;
-} catch (err) {
-  cached.promise = null;   // let the next request retry
-  throw err;
-}
+    cached.conn = await cached.promise;
+  } catch (err) {
+    cached.promise = null;
+    throw err;
+  }
 
-  cached.conn = await cached.promise;
   return cached.conn;
-
 }
