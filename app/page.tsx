@@ -16,7 +16,7 @@ import LogoutButton from "@/components/LogoutButton";
 export default async function Home() {
   const session = await getServerSession(authOptions);
 
-  // User login nahi hai to login page par bhejo
+  // Redirect users who are not logged in
   if (!session) {
     redirect("/login");
   }
@@ -41,9 +41,7 @@ export default async function Home() {
                   {session.user.name}
                 </span>
                 {" • "}
-                <span className="capitalize">
-                  {session.user.role}
-                </span>
+                <span className="capitalize">{session.user.role}</span>
               </p>
             </div>
 
@@ -95,7 +93,10 @@ export default async function Home() {
           }`}
         >
           {/* Employee Records */}
-          <div className="rounded-xl bg-white p-6 shadow-sm">
+          <Link
+            href="/employees"
+            className="rounded-xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
             <h3 className="text-lg font-bold text-slate-900">
               Employee Records
             </h3>
@@ -103,11 +104,14 @@ export default async function Home() {
             <p className="mt-2 text-sm text-slate-600">
               View all current employees and their employment information.
             </p>
-          </div>
+          </Link>
 
-          {/* Only Admin */}
+          {/* Add & Update - Admin Only */}
           {isAdmin && (
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <Link
+              href="/employees/add"
+              className="rounded-xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            >
               <h3 className="text-lg font-bold text-slate-900">
                 Add & Update
               </h3>
@@ -116,11 +120,14 @@ export default async function Home() {
                 Create new employee records and update existing employee
                 details.
               </p>
-            </div>
+            </Link>
           )}
 
           {/* Secure Access */}
-          <div className="rounded-xl bg-white p-6 shadow-sm">
+          <Link
+            href="/employees"
+            className="rounded-xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
             <h3 className="text-lg font-bold text-slate-900">
               Secure Access
             </h3>
@@ -132,7 +139,7 @@ export default async function Home() {
               </span>{" "}
               access.
             </p>
-          </div>
+          </Link>
         </div>
       </section>
     </main>
